@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
-import { BookOpen, Video, PlayCircle } from 'lucide-react';
+import { BookOpen, Video } from 'lucide-react';
 import { Course, Enrollment } from '../../types';
 import { useNavigate } from 'react-router-dom';
 
@@ -51,11 +51,28 @@ export const ActiveCourseHero: React.FC<ActiveCourseHeroProps> = ({ activeCourse
                             </div>
 
                             <div className="flex items-center gap-4">
-                                <Button className="shadow-lg shadow-novara-500/20 hover:shadow-novara-500/40 relative overflow-hidden">
+                                <button
+                                    type="button"
+                                    onClick={(e) => {
+                                        e.stopPropagation(); // Prevent card click
+                                        navigate(`/courses/${activeCourse.id}/lessons/${activeEnrollment.completedLessons[activeEnrollment.completedLessons.length - 1] || '1-1'}`);
+                                    }}
+                                    className="inline-flex items-center justify-center rounded-xl font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed bg-teal-500 text-white hover:bg-teal-600 px-4 py-2 text-base shadow-md shadow-teal-500/30 hover:shadow-teal-500/40 relative overflow-hidden"
+                                >
                                     <span className="relative z-10 flex items-center">
-                                        {activeEnrollment.progress === 100 ? 'Review Course' : 'Resume Course'} <PlayCircle size={18} className="ml-2 fill-current" />
+                                        {activeEnrollment.progress === 100 ? 'Review Course' : 'Resume Course'}
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ml-2">
+                                            <path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" />
+                                            <circle cx="12" cy="12" r="10" />
+                                        </svg>
                                     </span>
-                                </Button>
+
+                                    {activeEnrollment.progress < 100 && (
+                                        <span aria-hidden="true" className="absolute right-3 z-0 flex items-center">
+                                            <span className="w-4 h-4 rounded-full bg-white/20 shadow-sm animate-pulse"></span>
+                                        </span>
+                                    )}
+                                </button>
                             </div>
                         </div>
                     </div>

@@ -26,7 +26,7 @@ export const WelcomeBanner: React.FC<WelcomeBannerProps> = ({ user }) => {
                 <Button variant="outline" icon={<Calendar size={18} />} onClick={() => navigate('/calendar')}>
                     Calendar
                 </Button>
-                <Button variant="primary" icon={<BookOpen size={18} />} onClick={() => navigate('/courses')}>
+                <Button variant="primary" icon={<BookOpen size={18} />} onClick={() => navigate('/catalog')}>
                     Browse Courses
                 </Button>
             </div>

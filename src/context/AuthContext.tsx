@@ -57,6 +57,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [user]);
 
   const login = async (email: string, password: string) => {
+    // Prevent unused var warning
+    console.log(password ? "Password provided" : "No password");
     setIsLoading(true);
     setError(null);
 
@@ -73,6 +75,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUser(mockUser);
 
     } catch (err) {
+      console.error(err);
       setError('Login failed');
     } finally {
       setIsLoading(false);
@@ -102,6 +105,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       setUser(newUser);
     } catch (err) {
+      console.error(err);
       setError('Signup failed');
     } finally {
       setIsLoading(false);

@@ -11,9 +11,6 @@ export const AppLayout: React.FC<{ children?: React.ReactNode }> = ({ children }
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const scrolled = useScrollTop(20);
 
-  if (isLoading) return <div className="h-screen flex items-center justify-center">Loading...</div>;
-  if (!user) return null; // Or redirect logic if not handled by routes
-
   // Scroll Restoration Logic
   const mainContentRef = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
@@ -23,6 +20,9 @@ export const AppLayout: React.FC<{ children?: React.ReactNode }> = ({ children }
       mainContentRef.current.scrollTop = 0;
     }
   }, [pathname]);
+
+  if (isLoading) return <div className="h-screen flex items-center justify-center">Loading...</div>;
+  if (!user) return null; // Or redirect logic if not handled by routes
 
   const handleLogout = () => {
     logout();

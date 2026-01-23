@@ -1,4 +1,5 @@
 import { Course, User } from '../types';
+import advancedReactThumb from '../assets/advanced-react-thumb.png';
 
 export const CURRENT_USER: User = {
   id: 'u1',
@@ -17,13 +18,16 @@ export const COURSES: Course[] = [
     id: 'c1',
     title: 'Advanced React Patterns & Performance',
     instructor: 'Sarah Jenkins',
-    thumbnail: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    thumbnail: advancedReactThumb,
     category: 'Development',
     rating: 4.8,
     studentsCount: 1240,
     description: 'Master enterprise-grade React architecture, optimization techniques, and advanced hooks.',
     totalModules: 3,
     duration: '8h 30m',
+    price: 64.99,
+    originalPrice: 94.99,
+    previewVideoUrl: 'https://www.youtube.com/embed/SqcY0GlETPk?autoplay=1', // React Native in 100 Seconds (as placeholder for React)
     syllabus: [
       {
         id: 1,
@@ -70,6 +74,9 @@ export const COURSES: Course[] = [
     description: 'Learn how to build scalable design systems using Figma and modern CSS methodologies.',
     totalModules: 2,
     duration: '6h 15m',
+    price: 59.99,
+    originalPrice: 89.99,
+    previewVideoUrl: 'https://www.youtube.com/embed/pDdt0M9W7ew?autoplay=1', // UI/UX Design Trends
     syllabus: [
       {
         id: 1, title: 'Foundations', duration: '3h', lessons: [{ id: 'c2-1-1', title: 'Design Tokens', duration: '15m', type: 'video' }]
@@ -90,7 +97,32 @@ export const COURSES: Course[] = [
     description: 'A comprehensive guide to leveraging data for actionable business insights.',
     totalModules: 15,
     duration: '12h 45m',
-    syllabus: []
+    price: 124.99,
+    originalPrice: 199.99,
+    previewVideoUrl: 'https://www.youtube.com/embed/ua-CiDNNj30?autoplay=1', // Data Science Roadmap
+    syllabus: [
+      {
+        id: 1,
+        title: "Module 1: Introduction to Data Science",
+        duration: "2h 30m",
+        lessons: [
+          { id: 'c3-1-1', title: "What is Data Science?", duration: "20m", type: 'video' },
+          { id: 'c3-1-2', title: "The Data Science Workflow", duration: "35m", type: 'video' },
+          { id: 'c3-1-3', title: "Tools of the Trade", duration: "45m", type: 'video' },
+          { id: 'c3-1-4', title: "Module Quiz", duration: "15m", type: 'quiz' }
+        ]
+      },
+      {
+        id: 2,
+        title: "Module 2: Data Analysis Fundamentals",
+        duration: "3h 15m",
+        lessons: [
+          { id: 'c3-2-1', title: "Understanding Data Types", duration: "25m", type: 'video' },
+          { id: 'c3-2-2', title: "Exploratory Data Analysis", duration: "50m", type: 'video' },
+          { id: 'c3-2-3', title: "Statistical Foundations", duration: "45m", type: 'video' }
+        ]
+      }
+    ]
   },
   {
     id: 'c4',
@@ -103,7 +135,32 @@ export const COURSES: Course[] = [
     description: 'Agile methodologies and leadership skills for managing large-scale projects.',
     totalModules: 6,
     duration: '4h 00m',
-    syllabus: []
+    price: 79.99,
+    originalPrice: 129.99,
+    previewVideoUrl: 'https://www.youtube.com/embed/Z0qISV3r9-4?autoplay=1', // Project Management in under 8 minutes
+    syllabus: [
+      {
+        id: 1,
+        title: "Module 1: Project Management Foundations",
+        duration: "1h 30m",
+        lessons: [
+          { id: 'c4-1-1', title: "Introduction to Project Management", duration: "20m", type: 'video' },
+          { id: 'c4-1-2', title: "Project Lifecycle Phases", duration: "35m", type: 'video' },
+          { id: 'c4-1-3', title: "Stakeholder Management", duration: "25m", type: 'video' }
+        ]
+      },
+      {
+        id: 2,
+        title: "Module 2: Agile Methodologies",
+        duration: "2h 00m",
+        lessons: [
+          { id: 'c4-2-1', title: "What is Agile?", duration: "30m", type: 'video' },
+          { id: 'c4-2-2', title: "Scrum Framework", duration: "45m", type: 'video' },
+          { id: 'c4-2-3', title: "Kanban Essentials", duration: "30m", type: 'video' },
+          { id: 'c4-2-4', title: "Module Quiz", duration: "15m", type: 'quiz' }
+        ]
+      }
+    ]
   },
 ];
 

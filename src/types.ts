@@ -12,6 +12,9 @@ export interface User {
   title?: string;
   phone?: string;
   address?: string;
+  level?: number;
+  xp?: number;
+  nextLevelXp?: number;
 }
 
 export interface Lesson {
@@ -59,7 +62,24 @@ export interface Course {
   totalModules: number;
   duration: string;
   syllabus: Module[]; // Added detailed structure
+  price?: number; // Enterprise feature
+  originalPrice?: number; // For discount display
+  features?: string[]; // For pricing card details
+  lessonsCount?: number;
+  level?: 'Beginner' | 'Intermediate' | 'Advanced' | 'All Levels';
+  previewVideoUrl?: string; // Enterprise feature: Specific trailer/intro
 }
+
+export interface CartItem extends Course {
+  cartId: string; // Unique ID for cart entry (in case of same item multiple times, though unlikely for courses)
+}
+
+export interface Coupon {
+  code: string;
+  discountType: 'percent' | 'fixed';
+  discountValue: number;
+}
+
 
 export interface Enrollment {
   courseId: string;
